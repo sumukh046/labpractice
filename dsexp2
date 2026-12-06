@@ -1,0 +1,76 @@
+class Sorting:
+    def __init__(self, arr):
+        self.arr = arr.copy()
+        self.n = len(arr)
+
+    def bubble_sort(self):
+        arr = self.arr.copy()
+        count = 0
+
+        for i in range(self.n - 1):
+            for j in range(self.n - i - 1):
+                count += 1
+                if arr[j] > arr[j + 1]:
+                    arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+        return arr, count
+
+    def selection_sort(self):
+        arr = self.arr.copy()
+        count = 0
+
+        for i in range(self.n - 1):
+            min_index = i
+            for j in range(i + 1, self.n):
+                count += 1
+                if arr[j] < arr[min_index]:
+                    min_index = j
+
+            # Swap after finding the minimum in this pass.
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+
+        return arr, count
+
+    def binary_search(self, arr, low, high, key, count=0):
+        if low > high:
+            return -1, count
+
+        mid = (low + high) // 2
+        count += 1  # Count one midpoint checked.
+        if arr[mid] == key:
+            return mid, count
+
+        if key < arr[mid]:
+            return self.binary_search(arr, low, mid - 1, key, count)
+        return self.binary_search(arr, mid + 1, high, key, count)
+
+
+def main():
+    arr = list(map(int, input("Enter integers separated by spaces: ").split()))
+    sorter = Sorting(arr)
+
+    print("Original array:", arr)
+    b_sorted, b_count = sorter.bubble_sort()
+    s_sorted, s_count = sorter.selection_sort()
+    print("Bubble sort:", b_sorted, "| Comparisons:", b_count)
+    print("Selection sort:", s_sorted, "| Comparisons:", s_count)
+
+    key = int(input("Enter the element to search: "))
+    index, checks = sorter.binary_search(b_sorted, 0, len(b_sorted) - 1, key)
+    if index == -1:
+        print("Element not found.")
+    else:
+        print("Element found at index", index, "in the sorted array.")
+    print("Binary search midpoint checks:", checks)
+
+    print("\nSize\tBubble\tSelection\tBinary checks (key = n)")
+    for n in [5, 10, 20, 50]:
+        test = Sorting(list(range(n, 0, -1)))
+        ordered, bubble_count = test.bubble_sort()
+        _, selection_count = test.selection_sort()
+        _, search_checks = test.binary_search(ordered, 0, n - 1, n)
+        print(f"{n}\t{bubble_count}\t{selection_count}\t\t{search_checks}")
+
+
+if __name__ == "__main__":
+    main()
