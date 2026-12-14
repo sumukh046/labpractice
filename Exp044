@@ -1,0 +1,143 @@
+class Queue:
+    def __init__(self, size, mode):
+        self.size = size
+        self.queue = [None] * size
+        self.mode = mode
+
+        if mode == "linear":
+            self.front = 0
+            self.rear = -1
+        else:
+            self.front = -1
+            self.rear = -1
+
+    # Check whether queue is empty
+    def is_empty(self):
+        if self.mode == "linear":
+            return self.front > self.rear
+        else:
+            return self.front == -1
+
+    # Check whether queue is full
+    def is_full(self):
+        if self.mode == "linear":
+            return self.rear == self.size - 1
+        else:
+            return (self.rear + 1) % self.size == self.front
+
+    # Insert an element
+    def enqueue(self, item):
+        if self.is_full():
+            print("Queue Overflow!")
+            return
+
+        if self.mode == "linear":
+            self.rear += 1
+        else:
+            if self.front == -1:
+                self.front = 0
+                self.rear = 0
+            else:
+                self.rear = (self.rear + 1) % self.size
+
+        self.queue[self.rear] = item
+        print("Inserted:", item)
+
+    # Delete an element
+    def dequeue(self):
+        if self.is_empty():
+            print("Queue Underflow!")
+            return
+
+        item = self.queue[self.front]
+        self.queue[self.front] = None
+
+        if self.mode == "linear":
+            if self.front == self.rear:
+                self.front = 0
+                self.rear = -1
+            else:
+                self.front += 1
+        else:
+            if self.front == self.rear:
+                self.front = -1
+                self.rear = -1
+            else:
+                self.front = (self.front + 1) % self.size
+
+        print("Deleted:", item)
+
+    # Display the front element
+    def peek(self):
+        if self.is_empty():
+            print("Queue is Empty!")
+        else:
+            print("Front element:", self.queue[self.front])
+
+    # Display all queue elements
+    def display(self):
+        if self.is_empty():
+            print("Queue is Empty!")
+            return
+
+        print("Queue elements:", end=" ")
+
+        if self.mode == "linear":
+            for i in range(self.front, self.rear + 1):
+                print(self.queue[i], end=" ")
+        else:
+            i = self.front
+            while True:
+                print(self.queue[i], end=" ")
+                if i == self.rear:
+                    break
+                i = (i + 1) % self.size
+
+        print()
+
+
+# Main program
+size = int(input("Enter queue size: "))
+
+print("\n1. Linear Queue")
+print("2. Circular Queue")
+
+choice = int(input("Choose queue type: "))
+
+if choice == 1:
+    q = Queue(size, "linear")
+elif choice == 2:
+    q = Queue(size, "circular")
+else:
+    print("Invalid choice")
+    exit()
+
+while True:
+    print("\n----- QUEUE MENU -----")
+    print("1. Enqueue")
+    print("2. Dequeue")
+    print("3. Peek")
+    print("4. Display")
+    print("5. Exit")
+
+    ch = int(input("Enter your choice: "))
+
+    if ch == 1:
+        value = int(input("Enter element: "))
+        q.enqueue(value)
+
+    elif ch == 2:
+        q.dequeue()
+
+    elif ch == 3:
+        q.peek()
+
+    elif ch == 4:
+        q.display()
+
+    elif ch == 5:
+        print("Program Terminated")
+        break
+
+    else:
+        print("Invalid choice")
